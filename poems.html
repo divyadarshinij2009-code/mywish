@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Little Poems For You ❤️</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background: linear-gradient(
+                135deg,
+                #ffe0eb,
+                #fff5f8,
+                #e8f3ff
+            );
+
+            font-family: Georgia, serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            overflow: hidden;
+        }
+
+
+        /* =========================
+           FLOATING HEARTS
+        ========================= */
+
+        .heart {
+
+            position: fixed;
+
+            bottom: -40px;
+
+            font-size: 22px;
+
+            animation: floatHeart 8s linear infinite;
+
+            opacity: 0.7;
+
+            z-index: 1;
+
+            pointer-events: none;
+        }
+
+
+        .heart:nth-child(1) {
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+
+        .heart:nth-child(2) {
+            left: 25%;
+            animation-delay: 2s;
+        }
+
+
+        .heart:nth-child(3) {
+            left: 45%;
+            animation-delay: 4s;
+        }
+
+
+        .heart:nth-child(4) {
+            left: 68%;
+            animation-delay: 1s;
+        }
+
+
+        .heart:nth-child(5) {
+            left: 88%;
+            animation-delay: 3s;
+        }
+
+
+        @keyframes floatHeart {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+
+                opacity: 0;
+
+            }
+
+            20% {
+
+                opacity: 0.8;
+
+            }
+
+            100% {
+
+                transform:
+                    translateY(-110vh)
+                    rotate(30deg);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .container {
+
+            width: 95%;
+
+            max-width: 900px;
+
+            text-align: center;
+
+            position: relative;
+
+            z-index: 2;
+
+            padding: 20px;
+        }
+
+
+        .title {
+
+            color: #d94d7a;
+
+            font-size: 36px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .subtitle {
+
+            color: #777;
+
+            font-size: 17px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        /* =========================
+           SLIDER
+        ========================= */
+
+        .slider {
+
+            width: 100%;
+
+            height: 570px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            position: relative;
+        }
+
+
+        .slide {
+
+            display: none;
+
+            width: 100%;
+
+            height: 100%;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+        .slide.active {
+
+            display: flex;
+
+            animation: slideIn 0.6s ease;
+
+        }
+
+
+        .slide img {
+
+            max-width: 85%;
+
+            max-height: 540px;
+
+            object-fit: contain;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.22);
+
+        }
+
+
+        @keyframes slideIn {
+
+            from {
+
+                opacity: 0;
+
+                transform: scale(0.95);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: scale(1);
+
+            }
+
+        }
+
+
+        /* =========================
+           ARROW BUTTONS
+        ========================= */
+
+        .arrow {
+
+            position: absolute;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 52px;
+
+            height: 52px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #d94d7a;
+
+            color: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            z-index: 5;
+
+            transition: 0.3s;
+        }
+
+
+        .arrow:hover {
+
+            transform:
+                translateY(-50%)
+                scale(1.12);
+
+            background: #b92f5e;
+
+        }
+
+
+        .left {
+
+            left: 15px;
+
+        }
+
+
+        .right {
+
+            right: 15px;
+
+        }
+
+
+        /* =========================
+           COUNTER
+        ========================= */
+
+        .counter {
+
+            color: #a34766;
+
+            font-size: 16px;
+
+            margin-top: 5px;
+
+        }
+
+
+        /* =========================
+           FINAL QUESTION
+        ========================= */
+
+        .final {
+
+            display: none;
+
+            padding: 30px 15px;
+
+            animation: slideIn 0.7s ease;
+
+        }
+
+
+        .final h2 {
+
+            color: #d94d7a;
+
+            font-size: 38px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .final p {
+
+            color: #666;
+
+            font-size: 19px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .btn {
+
+            border: none;
+
+            padding: 14px 35px;
+
+            border-radius: 30px;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            margin: 8px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .yes {
+
+            background: #d94d7a;
+
+            color: white;
+
+        }
+
+
+        .no {
+
+            background: white;
+
+            color: #d94d7a;
+
+            border: 2px solid #d94d7a;
+
+        }
+
+
+        .btn:hover {
+
+            transform: scale(1.08);
+
+        }
+
+
+        /* =========================
+           POPUP
+        ========================= */
+
+        .popup {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(0, 0, 0, 0.55);
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 100;
+
+            padding: 20px;
+
+        }
+
+
+        .popup-box {
+
+            background: white;
+
+            width: 90%;
+
+            max-width: 430px;
+
+            padding: 35px 25px;
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.3);
+
+            animation: popupAnimation 0.4s ease;
+
+        }
+
+
+        @keyframes popupAnimation {
+
+            from {
+
+                transform: scale(0.7);
+
+                opacity: 0;
+
+            }
+
+            to {
+
+                transform: scale(1);
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        .popup-box h2 {
+
+            color: #d94d7a;
+
+            font-size: 27px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .popup-box p {
+
+            color: #555;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .okay {
+
+            margin-top: 20px;
+
+            background: #d94d7a;
+
+            color: white;
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .title {
+
+                font-size: 27px;
+
+            }
+
+
+            .subtitle {
+
+                font-size: 15px;
+
+            }
+
+
+            .slider {
+
+                height: 450px;
+
+            }
+
+
+            .slide img {
+
+                max-width: 82%;
+
+                max-height: 420px;
+
+            }
+
+
+            .arrow {
+
+                width: 42px;
+
+                height: 42px;
+
+                font-size: 19px;
+
+            }
+
+
+            .left {
+
+                left: 0;
+
+            }
+
+
+            .right {
+
+                right: 0;
+
+            }
+
+
+            .final h2 {
+
+                font-size: 29px;
+
+            }
+
+
+            .final p {
+
+                font-size: 16px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- FLOATING HEARTS -->
+
+    <div class="heart">❤️</div>
+
+    <div class="heart">💗</div>
+
+    <div class="heart">💕</div>
+
+    <div class="heart">💖</div>
+
+    <div class="heart">💓</div>
+
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+
+        <h1 class="title">
+
+            A Few Words From My Heart... 💌
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Read them slowly, Thango... 🤍
+
+        </p>
+
+
+        <!-- SLIDER -->
+
+        <div class="slider" id="slider">
+
+
+            <!-- POEM 1 -->
+
+            <div class="slide active">
+
+                <img src="third.jpg">
+
+            </div>
+
+
+            <!-- POEM 2 -->
+
+            <div class="slide">
+
+                <img src="fourth.jpg">
+
+            </div>
+
+
+            <!-- POEM 3 -->
+
+            <div class="slide">
+
+                <img src="fifth.jpg">
+
+            </div>
+
+
+            <!-- POEM 4 -->
+
+            <div class="slide">
+
+                <img src="sixth.jpg">
+
+            </div>
+
+
+            <!-- POEM 5 -->
+
+            <div class="slide">
+
+                <img src="seventh.jpg">
+
+            </div>
+
+
+            <!-- PREVIOUS -->
+
+            <button
+                class="arrow left"
+                onclick="previousSlide()">
+
+                ❮
+
+            </button>
+
+
+            <!-- NEXT -->
+
+            <button
+                class="arrow right"
+                onclick="nextSlide()">
+
+                ❯
+
+            </button>
+
+
+        </div>
+
+
+        <!-- COUNTER -->
+
+        <div
+            class="counter"
+            id="counter">
+
+            1 / 5
+
+        </div>
+
+
+        <!-- FINAL QUESTION -->
+
+        <div
+            class="final"
+            id="final">
+
+
+            <h2>
+
+                Did You Love It? 🥹❤️
+
+            </h2>
+
+
+            <p>
+
+                I created every single one
+
+                with so much love and effort...
+
+                🤍
+
+            </p>
+
+
+            <button
+                class="btn yes"
+                onclick="yesButton()">
+
+                Yes ❤️
+
+            </button>
+
+
+            <button
+                class="btn no"
+                onclick="noButton()">
+
+                No 💔
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- NO POPUP -->
+
+    <div
+        class="popup"
+        id="popup">
+
+
+        <div class="popup-box">
+
+
+            <h2>
+
+                Heyyy!! 😤💖
+
+            </h2>
+
+
+            <p>
+
+                She created this
+
+                with so much effort...
+
+                <br><br>
+
+                And you're saying
+
+                <b>NO?????</b> 😭
+
+                <br><br>
+
+                Just click the
+
+                <b>YES</b> button,
+
+                Darling! ❤️
+
+            </p>
+
+
+            <button
+                class="btn okay"
+                onclick="closePopup()">
+
+                Okay 🤭
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+
+        /* =========================
+           SLIDER VARIABLES
+        ========================= */
+
+        let currentSlide = 0;
+
+
+        const slides =
+            document.querySelectorAll(".slide");
+
+
+        const counter =
+            document.getElementById("counter");
+
+
+        const slider =
+            document.getElementById("slider");
+
+
+        const finalPage =
+            document.getElementById("final");
+
+
+        /* =========================
+           SHOW SLIDE
+        ========================= */
+
+        function showSlide(number) {
+
+
+            slides.forEach(function(slide) {
+
+                slide.classList.remove("active");
+
+            });
+
+
+            slides[number].classList.add("active");
+
+
+            counter.innerHTML =
+                (number + 1) +
+                " / " +
+                slides.length;
+
+        }
+
+
+        /* =========================
+           NEXT BUTTON
+        ========================= */
+
+        function nextSlide() {
+
+
+            if (currentSlide < slides.length - 1) {
+
+
+                currentSlide++;
+
+
+                showSlide(currentSlide);
+
+
+            } else {
+
+
+                /*
+                   When he clicks NEXT
+                   on the LAST poem,
+                   show the question.
+                */
+
+
+                slider.style.display = "none";
+
+
+                counter.style.display = "none";
+
+
+                finalPage.style.display = "block";
+
+            }
+
+        }
+
+
+        /* =========================
+           PREVIOUS BUTTON
+        ========================= */
+
+        function previousSlide() {
+
+
+            if (currentSlide > 0) {
+
+
+                currentSlide--;
+
+
+                showSlide(currentSlide);
+
+            }
+
+        }
+
+
+        /* =========================
+           YES BUTTON
+        ========================= */
+
+        function yesButton() {
+
+
+            /*
+               CHANGE THIS NAME
+               IF YOUR NEXT PAGE
+               HAS A DIFFERENT NAME.
+            */
+
+
+            window.location.href = "final.html";
+
+        }
+
+
+        /* =========================
+           NO BUTTON
+        ========================= */
+
+        function noButton() {
+
+
+            document.getElementById("popup")
+                .style.display = "flex";
+
+        }
+
+
+        /* =========================
+           OKAY BUTTON
+        ========================= */
+
+        function closePopup() {
+
+
+            document.getElementById("popup")
+                .style.display = "none";
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
